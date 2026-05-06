@@ -1,0 +1,430 @@
+[
+  {
+    "endpoint": "POST /api/login",
+    "request": {
+      "username": "cristian",
+      "password": "salinas123"
+    },
+    "response_200": {
+      "message": "Login successful",
+      "user": {
+        "user_id": 1,
+        "full_name": "System Administrator",
+        "username": "cristian",
+        "role": "admin",
+        "status": "active"
+      }
+    },
+    "response_401": {
+      "error": "Invalid credentials"
+    },
+    "response_403": {
+      "error": "Account not active (status: approved)"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/users",
+    "request": null,
+    "response_200": [
+      {
+        "user_id": 1,
+        "full_name": "System Administrator",
+        "username": "cristian",
+        "role": "admin",
+        "status": "active"
+      },
+      {
+        "user_id": 2,
+        "full_name": "Juan dela Cruz",
+        "username": "juan",
+        "role": "farmer",
+        "status": "active"
+      },
+      {
+        "user_id": 3,
+        "full_name": "Maria Santos",
+        "username": "maria",
+        "role": "farmer",
+        "status": "active"
+      }
+    ]
+  },
+
+  {
+    "endpoint": "GET /api/users/:id",
+    "example_url": "GET /api/users/2",
+    "request": null,
+    "response_200": {
+      "user_id": 2,
+      "full_name": "Juan dela Cruz",
+      "username": "juan",
+      "role": "farmer",
+      "status": "active"
+    },
+    "response_404": {
+      "error": "User not found"
+    }
+  },
+
+  {
+    "endpoint": "POST /api/users",
+    "request": {
+      "full_name": "Juan dela Cruz",
+      "username": "juan",
+      "password": "farmer123",
+      "role": "farmer",
+      "status": "active"
+    },
+    "response_201": {
+      "message": "User added successfully",
+      "user_id": 2
+    },
+    "response_400": {
+      "error": "Missing field: username"
+    }
+  },
+
+  {
+    "endpoint": "PUT /api/users/:id",
+    "example_url": "PUT /api/users/2",
+    "request": {
+      "full_name": "Juan D. Cruz",
+      "status": "active"
+    },
+    "response_200": {
+      "message": "User updated successfully"
+    },
+    "response_400": {
+      "error": "Missing field: full_name"
+    }
+  },
+
+  {
+    "endpoint": "DELETE /api/users/:id",
+    "example_url": "DELETE /api/users/2",
+    "note": "Soft delete only — sets status to 'deleted', does not remove from database",
+    "request": null,
+    "response_200": {
+      "message": "User deleted successfully"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/farmers",
+    "request": null,
+    "response_200": [
+      {
+        "farmer_id": 1,
+        "user_id": 2,
+        "full_name": "Juan dela Cruz",
+        "contact_number": "09171234567",
+        "address": "Brgy. Sta. Cruz, Zamboanga",
+        "farm_location": "Sitio Malinis, Zamboanga"
+      },
+      {
+        "farmer_id": 2,
+        "user_id": 3,
+        "full_name": "Maria Santos",
+        "contact_number": "09182345678",
+        "address": "Brgy. Putik, Zamboanga City",
+        "farm_location": "Sitio Bagong Silang, ZC"
+      }
+    ]
+  },
+
+  {
+    "endpoint": "GET /api/farmers/:id",
+    "example_url": "GET /api/farmers/1",
+    "request": null,
+    "response_200": {
+      "farmer_id": 1,
+      "user_id": 2,
+      "full_name": "Juan dela Cruz",
+      "username": "juan",
+      "contact_number": "09171234567",
+      "address": "Brgy. Sta. Cruz, Zamboanga",
+      "farm_location": "Sitio Malinis, Zamboanga",
+      "status": "active"
+    },
+    "response_404": {
+      "error": "Farmer not found"
+    }
+  },
+
+  {
+    "endpoint": "POST /api/farmers",
+    "note": "User must be created first via POST /api/users before adding farmer profile",
+    "request": {
+      "user_id": 2,
+      "contact_number": "09171234567",
+      "address": "Brgy. Sta. Cruz, Zamboanga",
+      "farm_location": "Sitio Malinis, Zamboanga"
+    },
+    "response_201": {
+      "message": "Farmer added successfully",
+      "farmer_id": 1
+    },
+    "response_400": {
+      "error": "Missing field: contact_number"
+    }
+  },
+
+  {
+    "endpoint": "PUT /api/farmers/:id",
+    "example_url": "PUT /api/farmers/1",
+    "request": {
+      "contact_number": "09999999999",
+      "address": "New Address, Zamboanga City",
+      "farm_location": "New Farm Location, ZC"
+    },
+    "response_200": {
+      "message": "Farmer updated successfully"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/transactions",
+    "request": null,
+    "response_200": [
+      {
+        "transaction_id": 1,
+        "transaction_date": "2026-04-05",
+        "farmer": "Juan dela Cruz",
+        "weight_kg": "195.00",
+        "price_per_kg": "28.50",
+        "total": "5557.50"
+      },
+      {
+        "transaction_id": 2,
+        "transaction_date": "2026-04-08",
+        "farmer": "Maria Santos",
+        "weight_kg": "148.00",
+        "price_per_kg": "28.50",
+        "total": "4218.00"
+      }
+    ]
+  },
+
+  {
+    "endpoint": "POST /api/transactions",
+    "note": "Automatically creates a Pending payment record upon success",
+    "request": {
+      "farmer_id": 1,
+      "schedule_id": 1,
+      "weight_kg": 195.00,
+      "price_per_kg": 28.50,
+      "recorded_by": 1
+    },
+    "response_201": {
+      "message": "Transaction recorded successfully",
+      "transaction_id": 1
+    },
+    "response_400": {
+      "error": "Missing field: farmer_id"
+    }
+  },
+
+  {
+    "endpoint": "DELETE /api/transactions/:id",
+    "example_url": "DELETE /api/transactions/1",
+    "note": "Permanently deletes the transaction and its linked payment",
+    "request": null,
+    "response_200": {
+      "message": "Transaction deleted successfully"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/schedules",
+    "request": null,
+    "response_200": [
+      {
+        "schedule_id": 1,
+        "farmer": "Juan dela Cruz",
+        "delivery_date": "2026-04-05",
+        "estimated_weight": "200.00",
+        "status": "Completed",
+        "remarks": "Morning delivery"
+      },
+      {
+        "schedule_id": 2,
+        "farmer": "Maria Santos",
+        "delivery_date": "2026-04-08",
+        "estimated_weight": "150.00",
+        "status": "Completed",
+        "remarks": null
+      },
+      {
+        "schedule_id": 3,
+        "farmer": "Roberto Magsino",
+        "delivery_date": "2026-04-28",
+        "estimated_weight": "250.00",
+        "status": "Pending",
+        "remarks": "Large batch"
+      }
+    ]
+  },
+
+  {
+    "endpoint": "POST /api/schedules",
+    "request": {
+      "farmer_id": 1,
+      "delivery_date": "2026-05-01",
+      "estimated_weight": 250.00,
+      "remarks": "Afternoon delivery"
+    },
+    "response_201": {
+      "message": "Schedule added successfully",
+      "schedule_id": 6
+    },
+    "response_400": {
+      "error": "Missing field: delivery_date"
+    }
+  },
+
+  {
+    "endpoint": "PUT /api/schedules/:id",
+    "example_url": "PUT /api/schedules/3",
+    "note": "Allowed status values: Pending, Approved, Rejected, Completed",
+    "request": {
+      "status": "Approved"
+    },
+    "response_200": {
+      "message": "Schedule updated successfully"
+    },
+    "response_400": {
+      "error": "Missing field: status"
+    }
+  },
+
+  {
+    "endpoint": "DELETE /api/schedules/:id",
+    "example_url": "DELETE /api/schedules/3",
+    "request": null,
+    "response_200": {
+      "message": "Schedule deleted successfully"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/payments",
+    "request": null,
+    "response_200": [
+      {
+        "payment_id": 1,
+        "transaction_id": 1,
+        "farmer": "Juan dela Cruz",
+        "amount": "5557.50",
+        "payment_status": "Paid",
+        "payment_date": "2026-04-06"
+      },
+      {
+        "payment_id": 2,
+        "transaction_id": 2,
+        "farmer": "Maria Santos",
+        "amount": "4218.00",
+        "payment_status": "Pending",
+        "payment_date": null
+      }
+    ]
+  },
+
+  {
+    "endpoint": "PUT /api/payments/:id",
+    "example_url": "PUT /api/payments/2",
+    "note": "Setting payment_status to 'Paid' automatically sets today's date as payment_date",
+    "request": {
+      "payment_status": "Paid"
+    },
+    "response_200": {
+      "message": "Payment updated successfully"
+    },
+    "response_400": {
+      "error": "Missing field: payment_status"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/prices",
+    "request": null,
+    "response_200": [
+      {
+        "price_id": 3,
+        "price_date": "2026-04-20",
+        "price_per_kg": "30.00",
+        "set_by": 1
+      },
+      {
+        "price_id": 2,
+        "price_date": "2026-04-10",
+        "price_per_kg": "29.00",
+        "set_by": 1
+      },
+      {
+        "price_id": 1,
+        "price_date": "2026-04-01",
+        "price_per_kg": "28.50",
+        "set_by": 1
+      }
+    ]
+  },
+
+  {
+    "endpoint": "POST /api/prices",
+    "request": {
+      "price_date": "2026-05-01",
+      "price_per_kg": 31.00,
+      "set_by": 1
+    },
+    "response_201": {
+      "message": "Price added successfully",
+      "price_id": 4
+    },
+    "response_400": {
+      "error": "Missing field: price_per_kg"
+    }
+  },
+
+  {
+    "endpoint": "GET /api/quality",
+    "request": null,
+    "response_200": [
+      {
+        "qc_id": 1,
+        "transaction_id": 1,
+        "moisture_pct": "12.50",
+        "dryness": "Dry",
+        "quality_grade": "Grade A",
+        "inspector_notes": "Excellent quality"
+      },
+      {
+        "qc_id": 2,
+        "transaction_id": 2,
+        "moisture_pct": "15.00",
+        "dryness": "Fairly Dry",
+        "quality_grade": "Grade B",
+        "inspector_notes": "Acceptable moisture level"
+      }
+    ]
+  },
+
+  {
+    "endpoint": "POST /api/quality",
+    "note": "Allowed quality_grade values: Grade A, Grade B, Grade C, Rejected",
+    "request": {
+      "transaction_id": 1,
+      "moisture_pct": 12.50,
+      "dryness": "Dry",
+      "quality_grade": "Grade A",
+      "inspector_notes": "Excellent quality"
+    },
+    "response_201": {
+      "message": "Quality check added successfully",
+      "qc_id": 1
+    },
+    "response_400": {
+      "error": "Missing field: quality_grade"
+    }
+  }
+]

@@ -1,0 +1,40 @@
+COPRA BUYING SYSTEM - MVC ARCHITECTURE GUIDE
+
+This backend now follows the class guideline flow:
+
+Request -> backend/api/index.php -> routes/api.php -> controllers -> models -> PostgreSQL -> JSON Response
+
+Folder responsibility:
+
+backend/api/index.php
+- API entry point only
+- Sets JSON/CORS headers
+- Loads database, helpers, and routes
+- Handles errors
+
+backend/routes/api.php
+- Defines API URLs and HTTP methods
+- Sends requests to the correct controller
+- Similar purpose to productRoutes.js in the Node.js/Express guide
+
+backend/controllers/
+- Handles request logic and response messages
+- Validates required fields using need()
+- Calls model methods
+- Does not contain raw SQL
+
+backend/models/
+- Contains database queries only
+- Talks directly to PostgreSQL through the existing PDO connection
+- Returns data to controllers
+
+backend/core/Helpers.php
+- Shared helper functions: respond(), body(), need()
+
+backend/config/db.php
+- Existing PostgreSQL connection
+
+IMPORTANT:
+- Frontend files were not changed.
+- Existing database setup was not changed.
+- API endpoint behavior, response messages, and SQL logic were preserved.

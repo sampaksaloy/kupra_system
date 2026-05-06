@@ -1,0 +1,42 @@
+PROJECT STRUCTURE — COPRA BUYING SYSTEM MVC
+===========================================
+
+copra_system/
+├── index.php              → redirects to require '../../backend/index.php
+├── require '../../backend/              ← VIEW / USER INTERFACE
+│   ├── index.php
+│   ├── logout.php
+│   ├── admin/             (admin pages: login, dashboard, reports, ...)
+│   ├── farmer/            (farmer pages: login, register, dashboard, ...)
+│   └── assets/            (css, images)
+│
+└── backend/               ← SERVER / API LAYER
+    ├── api/index.php      ← API entry point only
+    ├── routes/api.php     ← routes: URL + HTTP method → controller
+    ├── controllers/       ← request logic, validation, JSON responses
+    ├── models/            ← SQL queries / PostgreSQL access only
+    ├── core/Helpers.php   ← respond(), body(), need()
+    ├── config/db.php      ← PostgreSQL connection
+    ├── includes/          ← reusable PHP: nav bars, notifications
+    ├── MVC_GUIDE.txt      ← explanation for class submission
+    └── seed.php           ← database seeder
+
+MVC FLOW:
+  Browser/Postman → backend/api/index.php → routes/api.php → Controller → Model → PostgreSQL → JSON Response
+
+URLS (XAMPP):
+  Home / Frontend  → http://localhost/copra_system/
+  Admin login      → http://localhost/copra_system/require '../../backend/admin/login.php
+  Farmer login     → http://localhost/copra_system/require '../../backend/farmer/login.php
+  REST API base    → http://localhost/copra_system/backend/api/
+  Seed database    → http://localhost/copra_system/backend/seed.php
+
+API EXAMPLES:
+  GET    http://localhost/copra_system/backend/api/users
+  GET    http://localhost/copra_system/backend/api/users/5
+  POST   http://localhost/copra_system/backend/api/users
+  PUT    http://localhost/copra_system/backend/api/users/5
+  DELETE http://localhost/copra_system/backend/api/users/5
+
+POSTMAN / REST ENDPOINTS:
+  users, farmers, transactions, schedules, payments, prices, quality, register, login
